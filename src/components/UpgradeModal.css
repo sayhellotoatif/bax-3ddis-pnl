@@ -1,0 +1,113 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  padding: var(--spacing-xl);
+  max-width: 480px;
+  width: 90vw;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+  box-shadow: var(--elevation-3);
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--spacing-l);
+  right: var(--spacing-l);
+  background: var(--background-body);
+  border: none;
+  border-radius: var(--radius-full);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--neutral-700);
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--subtle-border);
+  color: var(--neutral-900);
+}
+
+.modal-body {
+  text-align: center;
+}
+
+.success-icon {
+  color: var(--accent-green);
+  margin-bottom: var(--spacing-l);
+  animation: countUp 0.6s ease-out;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--neutral-900);
+  margin-bottom: var(--spacing-m);
+}
+
+.modal-description {
+  color: var(--neutral-700);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-l);
+}
+
+.modal-features {
+  display: grid;
+  gap: var(--spacing-s);
+  margin-bottom: var(--spacing-xl);
+  text-align: left;
+}
+
+.feature-item {
+  color: var(--neutral-700);
+  font-size: var(--font-size-body);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+
+.modal-btn {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: var(--spacing-m) var(--spacing-xl);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 140px;
+}
+
+.modal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}

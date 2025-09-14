@@ -1,0 +1,118 @@
+.metric-card {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  padding: var(--spacing-l);
+  box-shadow: var(--elevation-1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.metric-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--elevation-2);
+}
+
+.metric-card.gradient {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+  color: white;
+}
+
+.metric-card.gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+}
+
+.metric-icon {
+  position: absolute;
+  top: var(--spacing-l);
+  right: var(--spacing-l);
+  opacity: 0.3;
+  font-size: 24px;
+}
+
+.metric-content {
+  position: relative;
+  z-index: 1;
+}
+
+.metric-title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--neutral-700);
+  margin-bottom: var(--spacing-s);
+  line-height: 1.2;
+}
+
+.metric-card.gradient .metric-title {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.metric-value {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  color: var(--neutral-900);
+  margin-bottom: var(--spacing-s);
+  line-height: 1.1;
+  animation: countUp 0.6s ease-out;
+}
+
+.metric-card.gradient .metric-value {
+  color: white;
+}
+
+.metric-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px var(--spacing-s);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  position: absolute;
+  top: var(--spacing-l);
+  right: var(--spacing-l);
+}
+
+.metric-trend.green {
+  background: rgba(38, 211, 128, 0.1);
+  color: var(--accent-green);
+}
+
+.metric-trend.red {
+  background: rgba(238, 88, 88, 0.1);
+  color: var(--accent-red);
+}
+
+.metric-card.gradient .metric-trend {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .metric-card {
+    padding: var(--spacing-m);
+  }
+  
+  .metric-value {
+    font-size: 24px;
+  }
+  
+  .metric-icon {
+    display: none;
+  }
+}
